@@ -1,0 +1,13 @@
+glossary_content = """
+[NHÂN VẬT CHÍNH]
+- ...
+
+[CẤP ĐỘ TU LUYỆN]
+- ...
+
+[ĐỊA DANH / TÔNG MÔN]
+- ...
+
+[CHIÊU THỨC / BẢO VẬT]
+- ...
+"""
