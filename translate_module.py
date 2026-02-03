@@ -327,7 +327,7 @@ def run_translate(input_file, output_file, api_key, system_prompt=DEFAULT_SYSTEM
     log("💾 Đang ghi kết quả ra file...", "info")
     with open(output_file, "w", encoding="utf-8") as f:
         # Ghi header nếu cần
-        f.write(f"Source: {input_file}\nModel: {model}\n\n" + "\n\n\n")
+        f.write(f"> Source: {input_file}\n> Model: {model}\n\n" + "\n\n\n")
         
         for i in range(len(chapters)):
             if i in results_map:
@@ -414,7 +414,7 @@ def retry_translation(input_file, output_file, target_indices, current_results, 
     sorted_indices = sorted(current_results.keys())
     
     with open(output_file, "w", encoding="utf-8") as f:
-        f.write(f"Source: {input_file}\nModel: {model}\n\n" + "\n\n\n")
+        f.write(f"> Source: {input_file}\n> Model: {model}\n\n" + "\n\n\n")
         # Assuming indices are 0 to N-1, or just iterating by sorted keys
         # If we rely on read_and_split_chapters index, it should be consistent.
         # But let's rely on sorted_indices which might have gaps if original run failed completely on some?

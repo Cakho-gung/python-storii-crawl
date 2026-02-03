@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Giao Diện</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        /* Layout scaffolding just for preview purposes since basic layout might be handled by framework classes not present in style.css */
+        body, html { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Mocking Quasar structure */
+        .q-field__control {
+            border: 1px solid #cbd5e1; /* approximating default border */
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .q-field__label {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: white;
+            padding: 0 4px;
+            font-size: 0.75rem;
+        }
+        .q-field__native {
+            border: none;
+            outline: none;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="app-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <span class="header-label">Menu Chính</span>
+        <button class="btn-base btn-info">Trang Chủ</button>
+        <button class="btn-base btn-secondary">Cài Đặt</button>
+        <div class="text-info-label">Phiên bản 1.0.0</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Header Section -->
+        <div>
+            <span class="header-label">Cấu Hình Hệ Thống</span>
+            <span class="text-info-label">Quản lý các thiết lập chung cho ứng dụng crawl dữ liệu.</span>
+        </div>
+
+        <!-- Section: Search / Input -->
+        <div class="content-card">
+            <span class="section-title">Thông Tin Cơ Bản</span>
+            
+            <div class="input-gap">
+                <div class="custom-input">
+                    <div class="q-field__control">
+                        <div class="q-field__label">Tên Dự Án</div>
+                        <input class="q-field__native" type="text" value="Python Storii Crawl">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-gap">
+                <div class="custom-input">
+                    <div class="q-field__control">
+                        <div class="q-field__label">Đường Dẫn Nguồn</div>
+                        <div class="q-field__native" style="display:flex; align-items:center;">
+                            <span>https://truyenfull.vn/example</span>
+                            <span class="input-icon-btn" style="margin-left: auto; cursor:pointer;">📁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-textarea">
+                <div class="q-field__control">
+                    <div class="q-field__label">Mô Tả Chi Tiết</div>
+                    <textarea class="q-field__native" rows="4">Đây là dự án demo để kiểm tra giao diện người dùng dựa trên file CSS đã cung cấp.</textarea>
+                </div>
+            </div>
+        
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                <button class="btn-base btn-primary">Lưu Cấu Hình</button>
+                <button class="btn-base btn-secondary">Đặt Lại</button>
+            </div>
+        </div>
+
+        <!-- Section: Advanced Settings -->
+        <div class="advanced-settings" style="padding: 1rem;">
+            <span class="section-title">Cài Đặt Nâng Cao</span>
+            <div class="input-gap">
+                <div class="custom-input">
+                    <div class="q-field__control">
+                        <div class="q-field__label">Chế Độ Xử Lý</div>
+                        <select class="q-field__native q-select__native">
+                            <option>Tự động hoàn toàn</option>
+                            <option>Bán tự động</option>
+                            <option>Thủ công</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="text-link">Xem tài liệu hướng dẫn chi tiết</a>
+        </div>
+
+        <!-- Log Viewer -->
+        <div class="log-card" style="margin-top: 2rem;">
+            <div class="log-header">Nhật Ký Hoạt Động</div>
+            <div class="log-window scroll">
+[10:00:01] INFO    : Bắt đầu khởi tạo hệ thống...
+[10:00:02] SUCCES  : Kết nối cơ sở dữ liệu thành công.
+[10:00:05] WARNING : Phát hiện độ trễ mạng cao (120ms).
+[10:01:15] PROCESS : Đang tải dữ liệu từ chương 1...
+[10:01:18] PROCESS : Đang tải dữ liệu từ chương 2...
+[10:01:22] ERROR   : Không tìm thấy nội dung chương 3. Thử lại...
+[10:01:25] SUCCESS : Đã khôi phục thành công.
+            </div>
+        </div>
+
+        <!-- Tabs Mockup -->
+        <div style="margin-top: 2rem;">
+            <div class="nav-tabs" style="display: flex; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem;">
+                <div style="font-weight: 700; color: #0c3bd6; border-bottom: 2px solid #0c3bd6;">Tab Chính</div>
+                <div style="cursor: pointer;">Tab Phụ</div>
+                <div style="cursor: pointer;">Lịch Sử</div>
+            </div>
+            <div class="tab-panels" style="padding: 1rem 0;">
+                Nội dung của tab đang hiển thị ở đây.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

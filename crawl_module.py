@@ -75,9 +75,10 @@ def run_crawl(start_url, max_chapters, output_file, progress_callback=None, sele
                     except Exception as e:
                         log(f"Lỗi load trang: {e}", type="error")
                         failed_chapters.append(current_url)
-                        f.write(f"\n\n=== HEADER: Chương Lỗi Load (Link: {current_url}) ===\n")
-                        f.write(f"[LỖI: Không tải được trang web]\n")
-                        f.write("\n-----------------------------------\n")
+                        f.write(f"\n\n# Chương Lỗi Load\n\n")
+                        f.write(f"[Link Gốc]({current_url})\n\n")
+                        f.write(f"> Lỗi: Không tải được trang web\n")
+                        f.write("\n\n---\n")
                         pass 
 
                     # 2. Lấy nội dung (Try-Except chặt)
@@ -109,17 +110,22 @@ def run_crawl(start_url, max_chapters, output_file, progress_callback=None, sele
                         error_content = True
                         failed_chapters.append(current_url)
                         
-                        f.write(f"\n\n=== LINK: {current_url} ===\n\n")
-                        f.write(f"=== HEADER: Chương {count+1} (LỖI CONTENT) ===\n\n")
-                        f.write(f"[Lỗi: Không lấy được nội dung - Cần check tay]\n")
-                        f.write("\n-----------------------------------\n")
+                        f.write(f"\n\n# Chương {count+1} (LỖI CONTENT)\n\n")
+                        f.write(f"[Link Gốc]({current_url})\n\n")
+                        f.write(f"> Lỗi: Không lấy được nội dung - Cần check tay\n")
+                        f.write("\n\n---\n")
 
                     # 3. Ghi file nếu thành công
                     if not error_content:
-                        f.write(f"\n\n=== LINK: {current_url} ===\n\n")
-                        f.write(f"{title}\n\n")
+                        # Format Markdown:
+                        # # Title
+                        # [Link](url)
+                        # Content
+                        # ---
+                        f.write(f"\n\n# {title}\n\n")
+                        f.write(f"[Link Gốc]({current_url})\n\n")
                         f.write(content)
-                        f.write("\n-----------------------------------\n")
+                        f.write("\n\n---\n") # Separator page break safe
                         count += 1
                         
                         # Lưu state

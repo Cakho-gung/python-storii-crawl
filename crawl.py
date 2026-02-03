@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 START_URL = "https://metruyenchu.com.vn/toi-cuong-phan-sao-lo-he-thong/chuong-1-eKyoOFqHZS9g"
 
 # Tên file lưu (Để mode 'a' - append để nó viết nối tiếp vào, không bị mất cái cũ)
-OUTPUT_FILE = "input/ToiCuongPhanSaoLo_123.txt" 
+# Tên file lưu (Để mode 'a' - append để nó viết nối tiếp vào, không bị mất cái cũ)
+OUTPUT_FILE = "input/ToiCuongPhanSaoLo_123.md" 
 
 # --- CẤU HÌNH SỐ LƯỢNG ---
 MAX_CHAPTERS = 3  # Muốn chạy bao nhiêu chương 1 lần thì sửa số này
@@ -51,10 +52,10 @@ def crawl_truyen():
 
                     # Ghi vào file
                     # Tự động lấy số chương từ URL hoặc đếm tạm
-                    f.write(f"\n\n=== LINK: {current_url} ===\n\n")
-                    f.write(f"{title}\n\n")
+                    f.write(f"\n\n# {title}\n\n")
+                    f.write(f"[Link Gốc]({current_url})\n\n")
                     f.write(content)
-                    f.write("\n-----------------------------------\n")
+                    f.write("\n\n---\n")
                     
                     count += 1
                     

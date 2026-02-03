@@ -1,0 +1,226 @@
+/* --- GLOBAL & LAYOUT --- */
+body { 
+    background-color: #f8fafc; 
+    color: #0f172a; 
+    overflow-y: overlay !important;
+}
+
+.app-container {
+    background-color: #f8fafc !important;
+}
+
+.sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important; /* Slate-200 */
+    padding: 1rem !important;
+}
+
+.main-content {
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+/* --- TEXT & HEADERS --- */
+.header-label {
+    font-size: 1.25rem !important; /* text-xl */
+    font-weight: 700 !important;
+    color: #0c3bd6 !important;
+    margin-bottom: 1.5rem !important;
+    display: block;
+}
+
+.section-title {
+    font-size: 1.125rem !important; /* text-lg */
+    font-weight: 700 !important;
+    color: #1e293b !important; /* Slate-800 */
+    margin-bottom: 1rem !important;
+    display: block;
+}
+
+.text-info-label {
+    color: #475569 !important; /* Slate-600 */
+}
+
+.text-link {
+    color: #2563eb !important; /* Blue-600 */
+    font-size: 0.875rem !important;
+    text-decoration: none;
+}
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* --- COMPONENTS: INPUTS --- */
+/* Base Input Container */
+.custom-input {
+    width: 100%;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+/* Spacing for inputs */
+.input-gap {
+    margin-bottom: 1rem !important;
+}
+
+/* Quasar Internal Overrides for Inputs */
+.custom-input .q-field__control {
+    border-radius: 0.5rem !important; /* rounded-lg */
+    padding: 0 12px !important; /* Add horizontal padding */
+    height: 48px !important; /* Slightly taller for breathing room */
+}
+/* Fix for Textarea: Don't force height */
+.custom-textarea .q-field__control {
+    height: auto !important; 
+    padding: 8px 12px !important; /* Restore padding for textarea */
+    padding-top: 8px !important; /* Reduced from 12px */
+    padding-bottom: 0 !important;
+}
+/* Fix for Textarea native: Reset padding */
+.custom-textarea .q-field__native {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+/* Fix for Select: Ensure it centers */
+.custom-input .q-select__native {
+    padding-top: 8px !important;
+}
+.custom-input .q-field__label {
+    color: #64748b !important; /* Slate-500 */
+}
+
+/* Textarea specific */
+.custom-textarea {
+    margin-top: 1rem !important;
+}
+
+/* File Picker Icon */
+.input-icon-btn {
+    color: #64748b !important; /* Slate-500 */
+    transition: color 0.2s;
+}
+.input-icon-btn:hover {
+    color: #dc2626 !important; /* Red-600 */
+}
+
+/* --- COMPONENTS: BUTTONS --- */
+.btn-base {
+    color: white !important;
+    border-radius: 0.25rem !important;
+    padding: 0.5rem 1.5rem !important;
+    transition: background-color 0.2s;
+    text-transform: none !important;
+    font-weight: 500 !important;
+}
+
+.btn-primary {
+    background-color: #dc2626 !important; /* Red-600 */
+}
+.btn-primary:hover {
+    background-color: #b91c1c !important; /* Red-700 */
+}
+
+.btn-secondary {
+    background-color: #ca8a04 !important; /* Yellow-600 */
+    padding: 0.5rem 1rem !important;
+}
+.btn-secondary:hover {
+    background-color: #a16207 !important; /* Yellow-700 */
+}
+
+.btn-info {
+    background-color: #2563eb !important; /* Blue-600 */
+}
+.btn-info:hover {
+    background-color: #1d4ed8 !important; /* Blue-700 */
+}
+
+/* --- COMPONENTS: CONTAINERS --- */
+.content-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 1.5rem !important;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.advanced-settings {
+    width: 100%;
+    margin-top: 1rem !important;
+    background-color: #f8fafc !important; /* Slate-50 */
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.25rem !important;
+    color: #475569 !important; /* Slate-600 */
+}
+
+/* --- LOG VIEWER --- */
+
+.q-card {
+    box-shadow: none !important;
+}
+
+
+.log-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-header {
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    color: #64748b !important;
+    padding: 0.75rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.log-window {
+    width: 100%;
+    background-color: #0f172a !important; /* Dark Slate */
+    color: #4ade80 !important; /* Green-400 */
+    font-family: monospace !important;
+    padding: 1rem !important;
+    height: 24rem !important; /* h-96 approx */
+    overflow-y: auto !important;
+    white-space: pre-wrap !important;
+    font-size: 0.875rem !important;
+}
+
+/* --- TABS --- */
+.nav-tabs {
+    width: 100%;
+    color: #334155 !important; /* Slate-700 */
+}
+.tab-panels {
+    width: 100%;
+    background-color: transparent !important;
+    flex-grow: 1;
+}
+
+/* --- SCROLLBARS (Kept from previous) --- */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; 
+}
+.scroll, .q-scrollarea__content {
+    overflow-y: overlay !important;
+}
+
+/* Utility to ensure Quasar labels are visible (Override global) */
+.q-field__label { 
+    color: #475569 !important; 
+}
