@@ -59,6 +59,21 @@ blockquote {
     font-style: italic;
 }
 
+.toc {
+    text-align: left !important;
+    width: 100%;
+}
+
+.toc a {
+    text-decoration: none;
+    text-align: left !important;
+    color: #2c3e50;
+    display: block;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eee;
+    transition: color 0.3s;
+}
+
 /* Kindle Specific Fixes */
 @media amzn-kf8 {
     body {

@@ -1,0 +1,102 @@
+/* Base Layout */
+body {
+  margin: 0;
+  padding: 0 3%;
+  line-height: 1.5;
+  background-color: transparent;
+}
+/* Headings */
+h1, h2 {
+  line-height: 1.2;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+  page-break-after: avoid;
+}
+h1 {
+  page-break-before: always;
+  text-align: center;
+  margin-top: 30%;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 56px auto;
+  /* QUAN TRỌNG: Dùng đường dẫn tương đối */
+  /* Do file CSS thường nằm trong folder 'Styles', ảnh trong 'Images' */
+  /* Nên phải lùi ra 1 cấp bằng dấu ../ */
+  background-image: url(../Images/turtle.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+/* Specific Classes */
+p.author {
+  text-align: center;
+  margin-bottom: 2em;
+}
+/* Paragraphs */
+p {
+  margin: 0 0 1em 0;
+  display: block;
+  orphans: 2;
+  widows: 2;
+}
+/* Images */
+/* Blockquotes */
+.toc {
+  text-align: left !important;
+  width: 100%;
+}
+.toc a {
+  text-decoration: none;
+  text-align: left !important;
+  color: #2c3e50;
+  display: block;
+  padding: 5px 0;
+  border-bottom: 1px dashed #eee;
+  transition: color 0.3s;
+}
+/* Kindle Specific Fixes */
+@media amzn-kf8 {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}
+@font-face {
+  font-family: "CustomHeading";
+  src: url(../Fonts/NVNMorningCalm.ttf);
+  font-weight: normal;
+  font-style: normal;
+}
+h1, h2 {
+  font-family: "CustomHeading";
+  font-weight: bold;
+}
+body, p {
+  font-family: sans-serif;
+  font-size: 16pt;
+}
+@font-face {
+  font-family: "CustomTitle";
+  src: url(../Fonts/NVNMorningCalm.ttf);
+  font-weight: normal;
+  font-style: normal;
+}
+@media (prefers-color-scheme: dark) {
+  h2::after {
+    /* Đảo ngược màu đen thành trắng */
+    filter: invert(100%);
+  }
+}
+h1.book-title {
+  font-family: "CustomTitle";
+  font-size: 3.5em;
+}
+p.author {
+  font-family: sans-serif;
+  font-size: 1.125em;
+}
